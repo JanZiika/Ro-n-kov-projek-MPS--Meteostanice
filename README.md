@@ -146,8 +146,6 @@ if (millis() - posledniMereni >= INTERVAL_MERENI) {
 ## 📖 5. Doporučená literatura
 
 1. ARDUINO. *Wire Library (I2C Communication)* [online]. Arduino Reference, 2024 [cit. 2026-12-14]. Dostupné z: <https://www.arduino.cc/reference/en/language/functions/communication/wire/>
-2. TEXAS INSTRUMENTS. *Understanding the I2C Bus* [online]. Application Report SLVA704, 2015 [cit. 2026-12-14]. Dostupné z: <https://www.ti.com/lit/an/slva704.pdf>
-3. ČESKÝ HYDROMETEOROLOGICKÝ ÚSTAV. *Meteorologický slovník výkladový a terminologický: Barometrický tlak a rosný bod* [online]. 2024 [cit. 2026-12-14]. Dostupné z: <https://slovnik.cmes.cz/>
 
 ---
 
