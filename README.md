@@ -156,4 +156,4 @@ if (millis() - posledniMereni >= INTERVAL_MERENI) {
 | **GitHub** | Verzování kódu, hosting dokumentace a GitHub Pages |
 | **Arduino IDE** | Vývoj a nahrávání firmwaru v C++ |
 
-**Poděkování:** Pro konzultaci zapojení sběrnice `Wire1`, kontrolu struktury dokumentace a vytvoření interaktivního HTML simulátoru byl využit AI asistent Google Gemini.
+**Poděkování:** ¨Vše, co jsem se o Arduinu naučil, mě naučil Michal Kříž (kolega mého táty) a tímto bych mu chtěl poděkovat. 
