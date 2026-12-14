@@ -1,1 +1,141 @@
-https://htmlpreview.github.io/?https://github.com/TVOJE-JMENO/Ro-n-kov-projek-MPS--Meteostanice/blob/main/simulator.html
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulátor meteostanice | Arduino Uno R4 WiFi + LaskaKit BME280</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #00979d;
+      --cyan: #38bdf8;
+      --green: #3fb950;
+      --orange: #f0883e;
+      --red: #f85149;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+    .container { max-width: 1080px; margin: 0 auto; }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.75rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Animované schéma sběrnic */
+    .diagram {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 18px 0 12px;
+      flex-wrap: wrap;
+    }
+    .node {
+      flex: 1;
+      min-width: 135px;
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .node .title { font-weight: 700; font-size: 0.88rem; }
+    .node .sub { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+    .bus {
+      flex: 0.7;
+      min-width: 70px;
+      text-align: center;
+      position: relative;
+    }
+    .bus-label { font-size: 0.7rem; color: var(--muted); margin-bottom: 6px; }
+    .wire {
+      height: 4px;
+      background: #21262d;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    .packet {
+      position: absolute;
+      top: 0;
+      left: -30%;
+      width: 30%;
+      height: 100%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      border-radius: 4px;
+      opacity: 0;
+    }
+    .packet.active { animation: flow 0.75s ease-in-out; }
+    .packet.wire2 { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    @keyframes flow {
+      0% { left: -30%; opacity: 1; }
+      100% { left: 100%; opacity: 0.2; }
+    }
+
+    /* Realistický 128x64 OLED displej */
+    .oled-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .oled-pcb {
+      background: #102a43;
+      border: 2px solid #243b53;
+      border-radius: 10px;
+      padding: 16px 18px 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    .oled-screen {
+      width: 288px;
+      height: 144px;
+      background: #030712;
+      border: 2px solid #1f2937;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-family: "Courier New", Courier, monospace;
+      color: #67e8f9;
+      text-shadow: 0 0 6px rgba(103, 232, 249, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select:
