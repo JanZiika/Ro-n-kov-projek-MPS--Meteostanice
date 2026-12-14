@@ -14,8 +14,6 @@
       --accent: #00979d;
       --cyan: #38bdf8;
       --green: #3fb950;
-      --orange: #f0883e;
-      --red: #f85149;
     }
     * { box-sizing: border-box; }
     body {
@@ -35,7 +33,6 @@
     }
     header h1 { margin: 0 0 6px; font-size: 1.75rem; }
     header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-
     .grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
@@ -43,7 +40,6 @@
       margin-bottom: 20px;
     }
     @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -58,8 +54,6 @@
       align-items: center;
       justify-content: space-between;
     }
-
-    /* Animované schéma sběrnic */
     .diagram {
       display: flex;
       align-items: center;
@@ -79,30 +73,12 @@
     }
     .node .title { font-weight: 700; font-size: 0.88rem; }
     .node .sub { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
-    .bus {
-      flex: 0.7;
-      min-width: 70px;
-      text-align: center;
-      position: relative;
-    }
+    .bus { flex: 0.7; min-width: 70px; text-align: center; position: relative; }
     .bus-label { font-size: 0.7rem; color: var(--muted); margin-bottom: 6px; }
-    .wire {
-      height: 4px;
-      background: #21262d;
-      border-radius: 4px;
-      position: relative;
-      overflow: hidden;
-    }
+    .wire { height: 4px; background: #21262d; border-radius: 4px; position: relative; overflow: hidden; }
     .packet {
-      position: absolute;
-      top: 0;
-      left: -30%;
-      width: 30%;
-      height: 100%;
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-      border-radius: 4px;
-      opacity: 0;
+      position: absolute; top: 0; left: -30%; width: 30%; height: 100%;
+      background: var(--cyan); box-shadow: 0 0 8px var(--cyan); border-radius: 4px; opacity: 0;
     }
     .packet.active { animation: flow 0.75s ease-in-out; }
     .packet.wire2 { background: var(--green); box-shadow: 0 0 8px var(--green); }
@@ -110,32 +86,220 @@
       0% { left: -30%; opacity: 1; }
       100% { left: 100%; opacity: 0.2; }
     }
-
-    /* Realistický 128x64 OLED displej */
-    .oled-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-top: 16px;
-    }
+    .oled-wrap { display: flex; flex-direction: column; align-items: center; margin-top: 16px; }
     .oled-pcb {
-      background: #102a43;
-      border: 2px solid #243b53;
-      border-radius: 10px;
-      padding: 16px 18px 14px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      background: #102a43; border: 2px solid #243b53; border-radius: 10px;
+      padding: 16px 18px 14px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
     }
     .oled-screen {
-      width: 288px;
-      height: 144px;
-      background: #030712;
-      border: 2px solid #1f2937;
-      border-radius: 4px;
-      padding: 8px 10px;
-      font-family: "Courier New", Courier, monospace;
-      color: #67e8f9;
-      text-shadow: 0 0 6px rgba(103, 232, 249, 0.55);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      user-select:
+      width: 288px; height: 144px; background: #030712; border: 2px solid #1f2937;
+      border-radius: 4px; padding: 8px 10px; font-family: "Courier New", Courier, monospace;
+      color: #67e8f9; text-shadow: 0 0 6px rgba(103, 232, 249, 0.55);
+      display: flex; flex-direction: column; justify-content: space-between; user-select: none;
+    }
+    .oled-top { font-size: 12px; font-weight: bold; border-bottom: 1px solid #67e8f9; padding-bottom: 3px; }
+    .oled-mid { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; }
+    .oled-temp { font-size: 27px; font-weight: bold; }
+    .oled-hum { font-size: 25px; font-weight: bold; }
+    .oled-bot { border-top: 1px solid #67e8f9; padding-top: 4px; font-size: 12px; line-height: 1.35; }
+    .control { margin-bottom: 14px; }
+    .control label { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px; }
+    .control input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+    .presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    button {
+      background: #21262d; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-size: 0.83rem; cursor: pointer;
+    }
+    button:hover { border-color: var(--cyan); background: #292f37; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .serial {
+      background: #010409; border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+      font-family: "Courier New", Courier, monospace; font-size: 0.82rem; color: var(--green);
+      height: 135px; overflow-y: auto;
+    }
+    .serial div { margin-bottom: 3px; }
+    .info-box {
+      margin-top: 14px; padding: 10px 12px; background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--cyan); border-radius: 6px; font-size: 0.84rem; color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌦️ Interaktivní simulátor stolní meteostanice</h1>
+      <p>Arduino Uno R4 WiFi · LaskaKit BME280 (Qwiic / Wire1) · OLED 128×64 (Wire)</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>
+          <span>1. Hardwarová architektura a OLED displej</span>
+          <span style="font-size:0.78rem; color:var(--green);">● Běh 24/7</span>
+        </h2>
+
+        <div class="diagram">
+          <div class="node">
+            <div class="title">🌡️ LaskaKit BME280</div>
+            <div class="sub">I²C adresa: 0x76<br>Napájení: 3,3 V</div>
+          </div>
+          <div class="bus">
+            <div class="bus-label">Qwiic (Wire1)</div>
+            <div class="wire"><div id="pkt1" class="packet"></div></div>
+          </div>
+          <div class="node">
+            <div class="title">🧠 Arduino Uno R4</div>
+            <div class="sub">Přepočet tlaku<br>&amp; výpočet trendu</div>
+          </div>
+          <div class="bus">
+            <div class="bus-label">Wire (A4/A5)</div>
+            <div class="wire"><div id="pkt2" class="packet wire2"></div></div>
+          </div>
+          <div class="node">
+            <div class="title">🖥️ OLED 128×64</div>
+            <div class="sub">SSD1306 (0x3C)<br>Vše najednou</div>
+          </div>
+        </div>
+
+        <div class="oled-wrap">
+          <div class="oled-pcb">
+            <div class="oled-screen">
+              <div class="oled-top">METEOSTANICE  24/7</div>
+              <div class="oled-mid">
+                <div class="oled-temp"><span id="oledTemp">22.4</span><span style="font-size:15px;">°C</span></div>
+                <div class="oled-hum"><span id="oledHum">46</span>%</div>
+              </div>
+              <div class="oled-bot">
+                <div>Tlak:  <span id="oledPress">1015.2</span> hPa</div>
+                <div>Trend: <span id="oledTrend">STALE -</span></div>
+              </div>
+            </div>
+          </div>
+          <span style="font-size:0.78rem; color:var(--muted); margin-top:8px;">Živý náhled 0,96″ OLED displeje (obnovení každé 2 s)</span>
+        </div>
+
+        <div class="info-box">
+          <strong>Oddělení sběrnic:</strong> Qwiic konektor na Arduino Uno R4 WiFi běží na sběrnici <code>Wire1</code> (3,3 V), displej na hlavní sběrnici <code>Wire</code>.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Simulátor prostředí a tlaku</h2>
+
+        <div class="control">
+          <label><span>🌡️ Teplota vzduchu</span><strong id="valTemp">22.4 °C</strong></label>
+          <input type="range" id="inTemp" min="-15" max="40" step="0.1" value="22.4" />
+        </div>
+
+        <div class="control">
+          <label><span>💧 Relativní vlhkost</span><strong id="valHum">46 %</strong></label>
+          <input type="range" id="inHum" min="15" max="98" step="1" value="46" />
+        </div>
+
+        <div class="control">
+          <label><span>🧭 Absolutní tlak (senzor BME280)</span><strong id="valRawPress">974.0 hPa</strong></label>
+          <input type="range" id="inPress" min="930" max="1010" step="0.1" value="974.0" />
+        </div>
+
+        <div class="control">
+          <label><span>⛰️ Nadmořská výška</span><strong id="valAlt">350 m n. m.</strong></label>
+          <input type="range" id="inAlt" min="100" max="1000" step="10" value="350" />
+        </div>
+
+        <div class="presets">
+          <button class="primary" onclick="evaluateTrend()">⏱️ Vyhodnotit 30min trend hned</button>
+          <button onclick="setScenario(24.5, 40, 984.0)">☀️ Slunečno (tlak roste)</button>
+          <button onclick="setScenario(14.2, 86, 956.0)">🌧️ Bouřka (tlak klesá)</button>
+        </div>
+
+        <div class="info-box" style="margin-top:14px;">
+          Referenční tlak: <strong id="refPressDisplay">1015.2 hPa</strong> · Rozdíl ΔP: <strong id="diffPressDisplay">0.0 hPa</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Výstup ze sériového monitoru Arduino IDE (115200 baud)</h2>
+      <div id="serialLog" class="serial"></div>
+    </div>
+  </div>
+
+  <script>
+    const inTemp = document.getElementById("inTemp");
+    const inHum = document.getElementById("inHum");
+    const inPress = document.getElementById("inPress");
+    const inAlt = document.getElementById("inAlt");
+    let referenceSeaLevel = null;
+    let trendText = "STALE -";
+
+    function calcSeaLevelPressure(rawHpa, altMeters) {
+      return rawHpa / Math.pow(1.0 - (altMeters / 44330.0), 5.255);
+    }
+
+    function triggerBusAnimation() {
+      const p1 = document.getElementById("pkt1");
+      const p2 = document.getElementById("pkt2");
+      p1.classList.remove("active");
+      void p1.offsetWidth;
+      p1.classList.add("active");
+      setTimeout(() => {
+        p2.classList.remove("active");
+        void p2.offsetWidth;
+        p2.classList.add("active");
+      }, 350);
+    }
+
+    function updateSimulation(logToSerial = false) {
+      const t = parseFloat(inTemp.value);
+      const h = parseInt(inHum.value, 10);
+      const rawP = parseFloat(inPress.value);
+      const alt = parseInt(inAlt.value, 10);
+      const seaP = calcSeaLevelPressure(rawP, alt);
+
+      if (referenceSeaLevel === null) referenceSeaLevel = seaP;
+
+      document.getElementById("valTemp").textContent = t.toFixed(1) + " °C";
+      document.getElementById("valHum").textContent = h + " %";
+      document.getElementById("valRawPress").textContent = rawP.toFixed(1) + " hPa";
+      document.getElementById("valAlt").textContent = alt + " m n. m.";
+      document.getElementById("oledTemp").textContent = t.toFixed(1);
+      document.getElementById("oledHum").textContent = h;
+      document.getElementById("oledPress").textContent = seaP.toFixed(1);
+      document.getElementById("oledTrend").textContent = trendText;
+
+      const diff = seaP - referenceSeaLevel;
+      document.getElementById("refPressDisplay").textContent = referenceSeaLevel.toFixed(1) + " hPa";
+      document.getElementById("diffPressDisplay").textContent = (diff >= 0 ? "+" : "") + diff.toFixed(1) + " hPa";
+
+      if (logToSerial) {
+        triggerBusAnimation();
+        const log = document.getElementById("serialLog");
+        const line = document.createElement("div");
+        line.textContent = `Teplota: ${t.toFixed(1)} C | Vlhkost: ${h} % | Tlak: ${seaP.toFixed(1)} hPa | Trend: ${trendText}`;
+        log.appendChild(line);
+        if (log.children.length > 30) log.removeChild(log.firstChild);
+        log.scrollTop = log.scrollHeight;
+      }
+    }
+
+    function evaluateTrend() {
+      const seaP = calcSeaLevelPressure(parseFloat(inPress.value), parseInt(inAlt.value, 10));
+      const diff = seaP - referenceSeaLevel;
+      trendText = diff > 0.5 ? "ROSTE ^" : (diff < -0.5 ? "KLESA v" : "STALE -");
+      referenceSeaLevel = seaP;
+      updateSimulation(true);
+    }
+
+    function setScenario(temp, hum, rawPress) {
+      inTemp.value = temp;
+      inHum.value = hum;
+      inPress.value = rawPress;
+      evaluateTrend();
+    }
+
+    [inTemp, inHum, inPress, inAlt].forEach(el => el.addEventListener("input", () => updateSimulation(false)));
+    updateSimulation(true);
+    setInterval(() => updateSimulation(true), 2000);
+  </script>
+</body>
+</html>
