@@ -47,7 +47,7 @@ Všechny údaje se zobrazují **najednou na jedné obrazovce** 0,96″ OLED disp
 | Období | Termín | Náplň |
 |---|:-:|---|
 | **1. pololetí** | do **18. 12. 2026** | Funkční prototyp, čtení dat ze senzoru přes I²C (Qwiic), zobrazení všech veličin na OLED, výpočet trendu tlaku, základní dokumentace na GitHubu |
-| **2. pololetí** | do **14. 5. 2027** | Odesílání dat přes integrované Wi-Fi na webové rozhraní s historií měření, návrh a výroba vlastní krabičky (oddělení senzoru od tepla desky), natočení vysvětlujícího videa |
+| **2. pololetí** | do **14. 5. 2027** | Možnost vylepšení projektu: Odesílání dat přes integrované Wi-Fi na webové rozhraní s historií měření, návrh a výroba vlastní krabičky, zkrášlení zapojení... |
 
 ---
 
