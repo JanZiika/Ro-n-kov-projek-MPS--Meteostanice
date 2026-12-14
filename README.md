@@ -9,9 +9,9 @@
 ![Sběrnice](https://img.shields.io/badge/sběrnice-I²C%20%2F%20Qwiic-orange)
 ![Stav](https://img.shields.io/badge/stav-1.%20pololetí%20rozpracováno-yellow)
 
-*Ročníkový projekt z předmětu **(doplň název předmětu)** · školní rok 2026/2027*
+*Ročníkový projekt z předmětu **(MPS)** · školní rok 2026/2027*
 
-[🎛️ Spustit simulátor]([https://janziika.github.io/Ro-n-kov-projek-MPS--Meteostanice/simulator.html]) · [💾 Zdrojový kód](src/meteostanice.ino)
+[🎛️ Spustit simulátor]([https://janziika.github.io/Ro-n-kov-projek-MPS--Meteostanice/simulator.html](https://janziika.github.io/Ro-n-kov-projek-MPS--Meteostanice/simulator.html)) · [💾 Zdrojový kód](src/meteostanice.ino)
 
 </div>
 
