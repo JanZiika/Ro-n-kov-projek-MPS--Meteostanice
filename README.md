@@ -11,7 +11,7 @@
 
 *Ročníkový projekt z předmětu **(MPS)** · školní rok 2026/2027*
 
-[🎛️ Spustit simulátor]([https://janziika.github.io/Ro-n-kov-projek-MPS--Meteostanice/simulator.html](https://janziika.github.io/Ro-n-kov-projek-MPS--Meteostanice/simulator.html)) · [💾 Zdrojový kód](src/meteostanice.ino)
+[🎛️ Spustit simulátor](<a href="https://janziika.github.io/Ro-n-kov-projek-MPS--Meteostanice/simulator.html">🎛️ <b>Spustit simulátor</b></a> · <a href="src/meteostanice.ino">💾 <b>Zdrojový kód</b></a>) · [💾 Zdrojový kód](src/meteostanice.ino)
 
 </div>
 
