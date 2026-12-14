@@ -137,7 +137,7 @@ if (millis() - posledniMereni >= INTERVAL_MERENI) {
 ## 📚 4. Použité zdroje a citace
 
 1. ARDUINO. *Arduino UNO R4 WiFi Documentation* [online]. 2024 [cit. 2026-12-14]. Dostupné z: <https://docs.arduino.cc/hardware/uno-r4-wifi/>
-2. LASKAKIT. *LaskaKit BME280 Senzor tlaku, teploty a vlhkosti vzduchu* [online]. 2024 [cit. 2026-12-14]. Dostupné z: <https://www.laskakit.cz/laskakit-bme280-senzor-tlaku--teploty-a-vlhkosti-vzduchu/>
+2. LASKAKIT. *LaskaKit BME280 Senzor tlaku, teploty a vlhkosti vzduchu* [online]. 2024 [cit. 2026-12-14]. Dostupné z: <https://github.com/LaskaKit/BME280-temp-hum-press-Sensor>
 3. ADAFRUIT INDUSTRIES. *Adafruit BME280 Library* [online]. GitHub, 2024 [cit. 2026-12-14]. Dostupné z: <https://github.com/adafruit/Adafruit_BME280_Library>
 4. ADAFRUIT INDUSTRIES. *Adafruit SSD1306 OLED Driver Library* [online]. GitHub, 2024 [cit. 2026-12-14]. Dostupné z: <https://github.com/adafruit/Adafruit_SSD1306>
 
