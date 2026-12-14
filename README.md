@@ -1,160 +1,162 @@
-Minimalistická stolní meteostanice s Arduino Uno R4 WiFi a senzorem LaskaKit BME280
+<div align="center">
 
-Ročníkový projekt z předmětu (doplň název předmětu) ve školním roce 2026/2027.
+# 🌦️ Minimalistická stolní meteostanice
 
-1. Cíl projektu
+**Arduino Uno R4 WiFi · LaskaKit BME280 · OLED 0,96″**
 
-Cílem ročníkového projektu je navrhnout, zapojit a naprogramovat minimalistickou, bezúdržbovou stolní meteostanici s nepřetržitým provozem (24/7), postavenou na vývojové desce Arduino Uno R4 WiFi. Zařízení kontinuálně snímá teplotu vzduchu, relativní vlhkost a barometrický tlak pomocí digitálního senzoru LaskaKit BME280.
+![Platforma](https://img.shields.io/badge/platforma-Arduino%20Uno%20R4%20WiFi-00979D?logo=arduino&logoColor=white)
+![Jazyk](https://img.shields.io/badge/jazyk-C%2B%2B-00599C?logo=cplusplus&logoColor=white)
+![Sběrnice](https://img.shields.io/badge/sběrnice-I²C%20%2F%20Qwiic-orange)
+![Stav](https://img.shields.io/badge/stav-1.%20pololetí%20rozpracováno-yellow)
 
-Veškeré naměřené a vypočítané údaje jsou přehledně zobrazovány současně na jedné obrazovce 0,96" OLED displeje (128×64 px) bez nutnosti jakékoliv uživatelské obsluhy či přepínání režimů:
+*Ročníkový projekt z předmětu **(doplň název předmětu)** · školní rok 2026/2027*
 
-aktuální teplota vzduchu (°C),
+[🎛️ Spustit simulátor](simulator.html) · [💾 Zdrojový kód](src/meteostanice.ino)
 
-relativní vlhkost vzduchu (%),
+</div>
 
-barometrický tlak přepočtený na hladinu moře (hPa),
+---
 
-indikátor krátkodobého trendu vývoje počasí na základě změny tlaku v čase.
+## 📑 Obsah
 
-Součástí repozitáře je také interaktivní webová animace a simulátor funkce stanice: Spustit simulátor (simulator.html) (po zapnutí GitHub Pages v nastavení repozitáře).
+1. [Cíl projektu](#-1-cíl-projektu)
+2. [Hardware a zapojení](#-2-hardware-a-zapojení)
+3. [Současný stav a postup řešení](#-3-současný-stav-a-postup-řešení-1-pololetí)
+4. [Použité zdroje](#-4-použité-zdroje-a-citace)
+5. [Doporučená literatura](#-5-doporučená-literatura)
+6. [Nástroje a poděkování](#-6-použité-nástroje-a-poděkování)
 
-Plán rozdělení do pololetí
+---
 
-1. pololetí (do 18. 12. 2026): Sestavení funkčního prototypu, implementace čtení dat ze senzoru přes sběrnici I2C (Qwiic), zobrazení všech veličin najednou na OLED displej, výpočet trendu tlaku a základní dokumentace na GitHubu.
+## 🎯 1. Cíl projektu
 
-2. pololetí (do 14. 5. 2027): Využití integrovaného Wi-Fi modulu pro odesílání naměřených dat na jednoduché webové rozhraní s historií měření, návrh a výroba vlastní krabičky (oddělení senzoru od tepla desky) a natočení vysvětlujícího videa.
+Cílem projektu je **navrhnout, zapojit a naprogramovat minimalistickou, bezúdržbovou stolní meteostanici** s nepřetržitým provozem (24/7), postavenou na vývojové desce **Arduino Uno R4 WiFi**. Zařízení kontinuálně snímá teplotu vzduchu, relativní vlhkost a barometrický tlak pomocí digitálního senzoru **LaskaKit BME280**.
 
-2. Použitý hardware a zapojení
+Všechny údaje se zobrazují **najednou na jedné obrazovce** 0,96″ OLED displeje (128×64 px), bez jakékoliv obsluhy a bez přepínání režimů:
 
-Seznam komponent
+| | Veličina | Jednotka |
+|:-:|---|:-:|
+| 🌡️ | Aktuální teplota vzduchu | °C |
+| 💧 | Relativní vlhkost vzduchu | % |
+| 🧭 | Barometrický tlak přepočtený na hladinu moře | hPa |
+| 📈 | Indikátor krátkodobého trendu počasí (podle změny tlaku v čase) | ↑ → ↓ |
 
-Mikrokontrolér: Arduino Uno R4 WiFi (procesor Renesas RA4M1, 48 MHz, 32 kB RAM, 5V logika, vestavěný Qwiic konektor)
+> 💡 **Interaktivní simulátor:** součástí repozitáře je webová animace funkce stanice – [`simulator.html`](simulator.html). Funguje po zapnutí *GitHub Pages* v nastavení repozitáře.
 
-Senzor: LaskaKit BME280 (senzor teploty, relativní vlhkosti a barometrického tlaku, napájení 3,3 V, komunikace I2C / Qwiic)
+### 🗓️ Plán rozdělení do pololetí
 
-Displej: 0,96" OLED displej, rozlišení 128×64 px, řadič SSD1306 (komunikace I2C)
+| Období | Termín | Náplň |
+|---|:-:|---|
+| **1. pololetí** | do **18. 12. 2026** | Funkční prototyp, čtení dat ze senzoru přes I²C (Qwiic), zobrazení všech veličin na OLED, výpočet trendu tlaku, základní dokumentace na GitHubu |
+| **2. pololetí** | do **14. 5. 2027** | Odesílání dat přes integrované Wi-Fi na webové rozhraní s historií měření, návrh a výroba vlastní krabičky (oddělení senzoru od tepla desky), natočení vysvětlujícího videa |
 
-Propojovací materiál: Qwiic (uŠup) kabel pro připojení senzoru, propojovací vodiče DuPont pro OLED displej
+---
 
-Blokové schéma systému
+## 🔧 2. Hardware a zapojení
 
-+-----------------------+      Qwiic / I2C (Wire1)     +-----------------------+
-|   Senzor LaskaKit     | ---------------------------> |   Arduino Uno R4      |
-|        BME280         |                              |         WiFi          |
-+-----------------------+                              |  (Čtení dat, přepočet |
-                                                       |   tlaku a trendu)     |
-                                                       +-----------+-----------+
-                                                                   |
-                                                                   | I2C (Wire - SDA, SCL)
-                                                                   v
-                                                       +-----------------------+
-                                                       |  OLED displej 128x64  |
-                                                       |      (SSD1306)        |
-                                                       +-----------------------+
+### Seznam komponent
 
+| Komponenta | Specifikace |
+|---|---|
+| **Mikrokontrolér** | Arduino Uno R4 WiFi – Renesas RA4M1, 48 MHz, 32 kB RAM, 5V logika, vestavěný Qwiic konektor |
+| **Senzor** | LaskaKit BME280 – teplota, relativní vlhkost, barometrický tlak; napájení 3,3 V; I²C / Qwiic |
+| **Displej** | 0,96″ OLED, 128×64 px, řadič SSD1306, I²C |
+| **Propojení** | Qwiic (µŠup) kabel pro senzor, DuPont vodiče pro displej |
 
-Tabulka zapojení (Pinout)
+### Blokové schéma
 
-Senzor LaskaKit BME280 je připojen přes vestavěný Qwiic konektor na desce Arduino Uno R4 WiFi, který je vyveden na sekundární hardwarové sběrnici Wire1 (napájení 3,3 V). OLED displej je připojen na hlavní sběrnici Wire (A4/A5), takže nedochází ke kolizi adres ani napěťových úrovní.
+```mermaid
+flowchart LR
+    S["🌡️ LaskaKit BME280<br/>(adresa 0x76)"]
+    A["🧠 Arduino Uno R4 WiFi<br/>čtení dat · přepočet tlaku · trend"]
+    D["🖥️ OLED 128×64<br/>SSD1306 (adresa 0x3C)"]
 
-Komponenta
+    S -- "Qwiic / I²C (Wire1)" --> A
+    A -- "I²C (Wire: SDA, SCL)" --> D
+```
 
-Pin / Konektor modulu
+### Tabulka zapojení
 
-Pin Arduino Uno R4 WiFi
+Senzor se připojuje přes **vestavěný Qwiic konektor**, který je na Arduino Uno R4 WiFi vyveden na **sekundární sběrnici `Wire1`** (3,3 V). OLED displej používá **hlavní sběrnici `Wire`** (A4/A5), takže nevzniká kolize adres ani napěťových úrovní.
 
-Poznámka
+| Komponenta | Pin modulu | Pin Arduino Uno R4 WiFi | Poznámka |
+|---|:-:|:-:|---|
+| **LaskaKit BME280** | Qwiic (µŠup) | Qwiic (`Wire1`) | Napájení 3,3 V i data jedním kabelem |
+| **OLED 128×64** | VCC | 3,3 V (nebo 5 V) | Napájení displeje |
+| **OLED 128×64** | GND | GND | Společná zem |
+| **OLED 128×64** | SDA | SDA (A4) | Datová linka sběrnice `Wire` |
+| **OLED 128×64** | SCL | SCL (A5) | Hodinová linka sběrnice `Wire` |
 
-LaskaKit BME280
+---
 
-Konektor Qwiic (uŠup)
+## 🚧 3. Současný stav a postup řešení (1. pololetí)
 
-Konektor QWIIC (Wire1)
+Zdrojový kód: [`src/meteostanice.ino`](src/meteostanice.ino)
 
-Napájení 3,3 V a I2C data jedním kabelem
+### ✅ Realizované kroky
 
-OLED displej 128×64
+- [x] **Návrh zapojení a rozdělení sběrnic I²C** – senzor BME280 přes Qwiic na `Wire1` (adresa `0x76`), displej SSD1306 na `Wire` (adresa `0x3C`).
+- [x] **Programové vybavení** – Arduino IDE, C++; knihovny *Adafruit BME280*, *Adafruit GFX* a *Adafruit SSD1306*.
+- [x] **Rozvržení displeje** – teplota, vlhkost, tlak i trend jsou čitelné současně na jedné obrazovce 128×64 px.
+- [x] **Přepočet tlaku na hladinu moře** – barometrická rovnice se zadanou lokální nadmořskou výškou.
+- [x] **Trend tlaku** – v pravidelném intervalu (časování přes `millis()`) se ukládá vzorek tlaku a porovnává s aktuální hodnotou; výsledkem je indikátor změny počasí.
+- [ ] Fotodokumentace a výstup programu *(doplnit před odevzdáním)*
 
-VCC
+### 🧩 Řešené technické problémy
 
-3.3V (nebo 5V)
+#### Sekundární sběrnice `Wire1` u Qwiic konektoru
 
-Napájení displeje
+Standardní inicializace `bme.begin(0x76)` hledá senzor jen na hlavní sběrnici `Wire` (piny A4/A5). Pro komunikaci přes Qwiic konektor bylo nutné inicializovat `Wire1` a předat sběrnici knihovně:
 
-OLED displej 128×64
+```cpp
+Wire1.begin();
+if (!bme.begin(0x76, &Wire1)) {
+  // senzor nenalezen
+}
+```
 
-GND
+#### Stabilita při provozu 24/7
 
-GND
+Místo blokujícího `delay()` jsou měření i aktualizace trendu řešeny **neblokujícím časovačem `millis()`**, což zajišťuje spolehlivý nepřetržitý běh.
 
-Společná zem
+```cpp
+if (millis() - posledniMereni >= INTERVAL_MERENI) {
+  posledniMereni = millis();
+  // měření a překreslení displeje
+}
+```
 
-OLED displej 128×64
+### 📸 Fotodokumentace
 
-SDA
+> *(Sem před odevzdáním vlož fotku zapojeného Arduina s LaskaKit BME280 a OLED displejem a printscreen sériového monitoru / kódu.)*
 
-SDA (A4)
+<!-- ![Zapojení](docs/zapojeni.jpg) -->
+<!-- ![Sériový monitor](docs/seriovy-monitor.png) -->
 
-Datová linka hlavní sběrnice I2C (Wire)
+---
 
-OLED displej 128×64
+## 📚 4. Použité zdroje a citace
 
-SCL
+1. ARDUINO. *Arduino UNO R4 WiFi Documentation* [online]. 2024 [cit. 2026-12-14]. Dostupné z: <https://docs.arduino.cc/hardware/uno-r4-wifi/>
+2. LASKAKIT. *LaskaKit BME280 Senzor tlaku, teploty a vlhkosti vzduchu* [online]. 2024 [cit. 2026-12-14]. Dostupné z: <https://www.laskakit.cz/laskakit-bme280-senzor-tlaku--teploty-a-vlhkosti-vzduchu/>
+3. ADAFRUIT INDUSTRIES. *Adafruit BME280 Library* [online]. GitHub, 2024 [cit. 2026-12-14]. Dostupné z: <https://github.com/adafruit/Adafruit_BME280_Library>
+4. ADAFRUIT INDUSTRIES. *Adafruit SSD1306 OLED Driver Library* [online]. GitHub, 2024 [cit. 2026-12-14]. Dostupné z: <https://github.com/adafruit/Adafruit_SSD1306>
 
-SCL (A5)
+---
 
-Hodinová linka hlavní sběrnice I2C (Wire)
+## 📖 5. Doporučená literatura
 
-3. Současný stav a postup řešení (1. pololetí)
+1. ARDUINO. *Wire Library (I2C Communication)* [online]. Arduino Reference, 2024 [cit. 2026-12-14]. Dostupné z: <https://www.arduino.cc/reference/en/language/functions/communication/wire/>
+2. TEXAS INSTRUMENTS. *Understanding the I2C Bus* [online]. Application Report SLVA704, 2015 [cit. 2026-12-14]. Dostupné z: <https://www.ti.com/lit/an/slva704.pdf>
+3. ČESKÝ HYDROMETEOROLOGICKÝ ÚSTAV. *Meteorologický slovník výkladový a terminologický: Barometrický tlak a rosný bod* [online]. 2024 [cit. 2026-12-14]. Dostupné z: <https://slovnik.cmes.cz/>
 
-Zdrojový kód programu je uložen ve složce src/meteostanice.ino.
+---
 
-Realizované kroky
+## 🛠️ 6. Použité nástroje a poděkování
 
-Návrh zapojení a rozdělení sběrnic I2C: Propojení senzoru LaskaKit BME280 přes Qwiic kabel na sběrnici Wire1 (adresa 0x76) a displeje SSD1306 na hlavní sběrnici Wire (adresa 0x3C).
+| Nástroj | Využití |
+|---|---|
+| **GitHub** | Verzování kódu, hosting dokumentace a GitHub Pages |
+| **Arduino IDE** | Vývoj a nahrávání firmwaru v C++ |
 
-Vývoj programového vybavení: Program byl napsán v prostředí Arduino IDE v jazyce C++. Pro čtení hodnot ze senzoru byla využita knihovna Adafruit BME280 a pro vykreslování grafiky knihovny Adafruit GFX a Adafruit SSD1306.
-
-Rozvržení displeje a výpočty:
-
-Přehledné zobrazení všech veličin: Rozvržení grafiky na rozlišení 128×64 px tak, aby byly teplota, vlhkost, tlak i trend počasí čitelné současně na jedné obrazovce.
-
-Přepočet tlaku na hladinu moře: Využití barometrické rovnice se zadáním lokální nadmořské výšky.
-
-Trend tlaku: Ukládání historického vzorku tlaku v pravidelném intervalu (pomocí časování funkcí millis()) a porovnání s aktuální hodnotou pro zobrazení indikátoru změny počasí.
-
-Řešené technické problémy
-
-Sekundární sběrnice Wire1 u Qwiic konektoru: Standardní inicializace bme.begin(0x76) hledá senzor pouze na hlavní sběrnici Wire (piny A4/A5). Pro komunikaci přes vestavěný Qwiic konektor na Arduino Uno R4 WiFi bylo nutné inicializovat Wire1.begin() a předat odkaz na sběrnici příkazem bme.begin(0x76, &Wire1).
-
-Stabilita při provozu 24/7: Místo blokujícího čekání pomocí delay() je interval měření i aktualizace trendu řešen přes neblokující časovač millis(), což zajišťuje spolehlivý nepřetržitý běh stanice.
-
-Fotodokumentace a výstup programu
-
-(Sem před odevzdáním vlož fotku zapojeného Arduina s LaskaKit BME280 a OLED displejem a printscreen sériového monitoru / kódu)
-
-4. Použité zdroje a citace
-
-[1] ARDUINO. Arduino UNO R4 WiFi Documentation [online]. 2024 [cit. 2026-12-14]. Dostupné z: https://docs.arduino.cc/hardware/uno-r4-wifi/
-
-[2] LASKAKIT. LaskaKit BME280 Senzor tlaku, teploty a vlhkosti vzduchu [online]. 2024 [cit. 2026-12-14]. Dostupné z: https://www.laskakit.cz/laskakit-bme280-senzor-tlaku--teploty-a-vlhkosti-vzduchu/
-
-[3] ADAFRUIT INDUSTRIES. Adafruit BME280 Library [online]. GitHub, 2024 [cit. 2026-12-14]. Dostupné z: https://github.com/adafruit/Adafruit_BME280_Library
-
-[4] ADAFRUIT INDUSTRIES. Adafruit SSD1306 OLED Driver Library [online]. GitHub, 2024 [cit. 2026-12-14]. Dostupné z: https://github.com/adafruit/Adafruit_SSD1306
-
-5. Doporučená literatura (další zdroje k problematice)
-
-[1] ARDUINO. Wire Library (I2C Communication) [online]. Arduino Reference, 2024 [cit. 2026-12-14]. Dostupné z: https://www.arduino.cc/reference/en/language/functions/communication/wire/
-
-[2] TEXAS INSTRUMENTS. Understanding the I2C Bus [online]. Application Report SLVA704, 2015 [cit. 2026-12-14]. Dostupné z: https://www.ti.com/lit/an/slva704.pdf
-
-[3] ČESKÝ HYDROMETEOROLOGICKÝ ÚSTAV. Meteorologický slovník výkladový a terminologický: Barometrický tlak a rosný bod [online]. 2024 [cit. 2026-12-14]. Dostupné z: https://slovnik.cmes.cz/
-
-6. Použité nástroje a poděkování
-
-GitHub (verzování kódu, hosting dokumentace a GitHub Pages)
-
-Arduino IDE (vývoj a nahrávání firmwaru v jazyce C++)
-
-Poděkování: Pro konzultaci zapojení sběrnice Wire1, kontrolu struktury dokumentace a vytvoření interaktivního HTML simulátoru byl využit AI asistent Google Gemini.
+**Poděkování:** Pro konzultaci zapojení sběrnice `Wire1`, kontrolu struktury dokumentace a vytvoření interaktivního HTML simulátoru byl využit AI asistent Google Gemini.
