@@ -150,5 +150,9 @@ Zdrojový kód: [`src/meteostanice.ino`](src/meteostanice.ino)
 |---|---|
 | **GitHub** | Verzování kódu, hosting dokumentace a GitHub Pages |
 | **Arduino IDE** | Vývoj a nahrávání firmwaru v C++ |
+|**Zkušenosti Martina Kříže**| Když jsem byl ve 2. ročníku na praxích, dost mi s Arduinem pomáhal.
+|**Google.Gemini**| Grafická úprava README.md a vytvoření simulátoru.
 
-**Poděkování:** ¨Vše, co jsem se o Arduinu naučil, mě naučil Michal Kříž (kolega mého táty) a tímto bych mu chtěl poděkovat. 
+**Poděkování:** 
+„Vše, co jsem se o Arduinu naučil, mě naučil **Michal Kříž** (kolega mého táty) a tímto bych mu chtěl poděkovat.“ 
+Velké díky také patří firmě LaskaKit, díky její rychlé doručovací službě, jsem mohl dost rychle pokračovat v ročníkovém projektu.
