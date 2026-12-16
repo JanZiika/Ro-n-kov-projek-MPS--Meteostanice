@@ -47,7 +47,7 @@ Všechny údaje se zobrazují **najednou na jedné obrazovce** 0,96″ OLED disp
 | Období | Termín | Náplň |
 |---|:-:|---|
 | **1. pololetí** | do **18. 12. 2026** | Funkční prototyp, čtení dat ze senzoru přes I²C (Qwiic), zobrazení všech veličin na OLED, výpočet trendu tlaku, základní dokumentace na GitHubu |
-| **2. pololetí** | do **14. 5. 2027** | Možnost vylepšení projektu: Odesílání dat přes integrované Wi-Fi na webové rozhraní s historií měření, návrh a výroba vlastní krabičky, zkrášlení zapojení... |
+| **2. pololetí** | do **14. 5. 2027** | Možnost vylepšení projektu: Odesílání dat přes integrované Wi-Fi na webové rozhraní s historií měření, návrh a výroba vlastní krabičky, zkrášlení zapojení, ukazování přesného času, data, možnost i jednoduchých statistik za poslední týden, měsíc, rok. |
 
 ---
 
@@ -94,36 +94,31 @@ Zdrojový kód: [`src/meteostanice.ino`](src/meteostanice.ino)
 
 ### ✅ Realizované kroky
 
-- [x] **Návrh zapojení a rozdělení sběrnic I²C** – senzor BME280 přes Qwiic na `Wire1` (adresa `0x76`), displej SSD1306 na `Wire` (adresa `0x3C`).
+- [x] **zapojení a rozdělení sběrnic I²C** – senzor BME280 přes Qwiic na `Wire1` (adresa `0x76`), displej SSD1306 na `Wire` (adresa `0x3C`).
 - [x] **Programové vybavení** – Arduino IDE, C++; knihovny *Adafruit BME280*, *Adafruit GFX* a *Adafruit SSD1306*.
 - [x] **Rozvržení displeje** – teplota, vlhkost, tlak i trend jsou čitelné současně na jedné obrazovce 128×64 px.
 - [x] **Přepočet tlaku na hladinu moře** – barometrická rovnice se zadanou lokální nadmořskou výškou.
 - [x] **Trend tlaku** – v pravidelném intervalu (časování přes `millis()`) se ukládá vzorek tlaku a porovnává s aktuální hodnotou; výsledkem je indikátor změny počasí.
-- [ ] Fotodokumentace a výstup programu *(doplnit před odevzdáním)*
+- [X] Fotodokumentace a výstup programu.
+
 
 ### 🧩 Řešené technické problémy
 
-#### Sekundární sběrnice `Wire1` u Qwiic konektoru
+### 🧩 Zdůvodnění konstrukce a řešené problematiky
 
-Standardní inicializace `bme.begin(0x76)` hledá senzor jen na hlavní sběrnici `Wire` (piny A4/A5). Pro komunikaci přes Qwiic konektor bylo nutné inicializovat `Wire1` a předat sběrnici knihovně:
+#### 1. Proč je řešení navrženo právě tímto způsobem (zdůvodnění voleb)
+* **Při zapojování, se mi podařilo odpálit(původní verzy nebyl použit konektor Qwiic, kvůli mé vlastní nepozornosti, jsem připojil modul na 5V a ne na 3.3V. Ponaučil jsem se ze své chyby a objednal jsem k modulu BME 280 i Qwiic konektor pro jednodušší zapojení) původní model BME 280 od Adafruit, díky tomu jsem musel koupit nový, vybral jsem si LaskaKit BME280 , kvůli tomu jsem musel čekat na tento modulVýběr senzoru LaskaKit BME280 místo DHT11/DHT22:** Levnější senzory řady DHT neměří barometrický tlak, mají pomalejší odezvu a nižší přesnost vlhkosti. BME280 měří všechny tři veličiny v jednom čipu a díky Qwiic konektoru odpadá pájení či riziko špatného kontaktu na nepájivém poli.
+* **Oddělení I²C sběrnic (`Wire1` vs. `Wire`):** Qwiic konektor na Arduino Uno R4 WiFi pracuje na 3,3 V na sběrnici `Wire1`, zatímco OLED displej je zapojen na hlavní 5V/3,3V sběrnici `Wire` (piny `A4`/`A5`). Tím se eliminuje riziko kolize I²C adres i nutnost řešit převodník logických úrovní.
+* **Jedna statická obrazovka bez tlačítek:** U stolní meteostanice pro provoz 24/7 je praktičtější vidět všechny klíčové údaje najednou na první pohled než mačkat tlačítka pro přepínání obrazovek (což zároveň zjednodušuje hardware a snižuje poruchovost).
 
-```cpp
-Wire1.begin();
-if (!bme.begin(0x76, &Wire1)) {
-  // senzor nenalezen
-}
-```
+#### 2. Vyřešené technické problémy při realizaci
+* **Inicializace sekundární sběrnice `Wire1`:** Standardní příkaz `bme.begin(0x76)` hledá senzor pouze na hlavní sběrnici `Wire`. Pro komunikaci přes vestavěný Qwiic konektor bylo nutné v kódu explicitně spustit `Wire1.begin()` a předat odkaz knihovně pomocí `bme.begin(0x76, &Wire1)`.
+* **Neblokující běh 24/7 přes `millis()`:** Použití funkce `delay()` by zastavilo vykonávání programu a znemožnilo plynulé rozšiřování o Wi-Fi komunikaci ve 2. pololetí. Čtení senzoru (každé 2 s) i vyhodnocování trendu tlaku (každých 30 min) je proto řízeno neblokujícím porovnáváním času přes `millis()`.
 
-#### Stabilita při provozu 24/7
-
-Místo blokujícího `delay()` jsou měření i aktualizace trendu řešeny **neblokujícím časovačem `millis()`**, což zajišťuje spolehlivý nepřetržitý běh.
-
-```cpp
-if (millis() - posledniMereni >= INTERVAL_MERENI) {
-  posledniMereni = millis();
-  // měření a překreslení displeje
-}
-```
+#### 3. Možné problematiky a limity současného prototypu (řešení ve 2. pololetí)
+* **Ovlivnění teploty vlastním teplem elektroniky:** Při dlouhodobém provozu se stabilizátor napětí a Wi-Fi modul na desce Arduino Uno R4 WiFi mírně zahřívají. Pokud je senzor BME280 umístěn příliš blízko desky, může naměřená teplota vykazovat odchylku o +1 až +2 °C. Ve 2. pololetí bude tento problém vyřešen konstrukcí krabičky s tepelně oddělenou komorou a větracími otvory pro senzor.
+* **Výpadek trendu po restartu napájení:** Protože se referenční tlak ukládá pouze do operační paměti RAM, po odpojení napájení se historie vynuluje a stanice musí 30 minut počkat na první srovnávací vzorek.
+* **Vypalování OLED displeje při provozu 24/7:** Dlouhodobé statické zobrazení stejných pixelů může po měsících provozu snižovat jejich jas (řešitelné např. mírným posunem obrazu o 1–2 pixely nebo nočním ztlumením jasu).
 
 ### 📸 Fotodokumentace
 
