@@ -122,7 +122,9 @@ Zdrojový kód: [`src/meteostanice.ino`](src/meteostanice.ino)
 
 ### 📸 Fotodokumentace
 
-> *(Sem před odevzdáním vlož fotku zapojeného Arduina s LaskaKit BME280 a OLED displejem a printscreen sériového monitoru / kódu.)*
+> <img width="1918" height="1049" alt="image" src="https://github.com/user-attachments/assets/75e20310-e347-4a39-973d-9199f44f8c0b" />
+
+
 
 <!-- ![Zapojení](docs/zapojeni.jpg) -->
 <!-- ![Sériový monitor](docs/seriovy-monitor.png) -->
