@@ -123,6 +123,11 @@ Zdrojový kód: [`src/meteostanice.ino`](src/meteostanice.ino)
 ### 📸 Fotodokumentace
 
 > <img width="1918" height="1049" alt="image" src="https://github.com/user-attachments/assets/75e20310-e347-4a39-973d-9199f44f8c0b" />
+<img width="1238" height="924" alt="image" src="https://github.com/user-attachments/assets/0fc61360-40a1-4ab6-bea7-2d4f5a3f7c5c" />
+<img width="588" height="836" alt="image" src="https://github.com/user-attachments/assets/a116d85e-9c56-4fca-9d99-d66ddd3fa8ea" />
+<img width="1109" height="815" alt="image" src="https://github.com/user-attachments/assets/9fb8ac3a-21cc-48c2-aec3-9a1f483fa656" />
+
+
 
 
 
