@@ -126,7 +126,8 @@ Zdrojový kód: [`src/meteostanice.ino`](src/meteostanice.ino)
 <img width="1238" height="924" alt="image" src="https://github.com/user-attachments/assets/0fc61360-40a1-4ab6-bea7-2d4f5a3f7c5c" />
 <img width="588" height="836" alt="image" src="https://github.com/user-attachments/assets/a116d85e-9c56-4fca-9d99-d66ddd3fa8ea" />
 <img width="1109" height="815" alt="image" src="https://github.com/user-attachments/assets/9fb8ac3a-21cc-48c2-aec3-9a1f483fa656" />
-
+<img width="1408" height="1035" alt="image" src="https://github.com/user-attachments/assets/067d9c43-2115-4d38-93b2-573f453057fc" />
+<img width="795" height="583" alt="image" src="https://github.com/user-attachments/assets/49241bb6-eb9e-4ff7-a6f0-2a68d10bc9a6" />
 
 **Odkaz na video:** [Přehrát videoprezentaci projektu](https://drive.google.com/file/d/1LKZMHjQ5yOKV77Oozv72zJ-lBr5YcsWp/view?usp=sharing)
 
